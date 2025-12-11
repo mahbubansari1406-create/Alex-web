@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ALEX SERVICE - Multi Service Centre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- PROFESSIONAL THEME SETTINGS --- */
+        :root {
+            --primary-color: #0056b3; /* Professional Blue */
+            --secondary-color: #ff9800; /* Orange for Highlights */
+            --bg-color: #f4f7f6; /* Light Grey Clean Background */
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .contact-btn {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #0056b3 0%, #0088ff 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .location-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- SECTIONS LAYOUT --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-head {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        
+        .section-head h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* --- SERVICES GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- CLICKABLE CARD STYLES --- */
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+            cursor: pointer; /* Makes it look like a button */
+            position: relative;
+        }
+
+        /* Hover Effect */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            background-color: #fbfbfb;
+        }
+
+        /* Click Effect */
+        .card:active {
+            transform: scale(0.98);
+            background-color: #e6f7ff;
+        }
+
+        /* Click instruction tooltip */
+        .card::after {
+            content: 'Click to Order';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: var(--primary-color);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+            bottom: 15px;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Specific Icons Colors */
+        .card .fa-tools { color: var(--secondary-color); }
+        .card .fa-paint-brush { color: #e91e63; }
+        .card .fa-mug-hot { color: #795548; }
+
+        .card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .card p { font-size: 0.9rem; color: #666; }
+
+        /* --- PRODUCT BADGE --- */
+        .product-badge {
+            background: #ffecb3;
+            color: #ff6f00;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* --- RATE LIST TABLE --- */
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        .rate-table th { background: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        .rate-table td { padding: 12px; border-bottom: 1px solid #ddd; }
+        .rate-table tr:hover { background-color: #f1f1f1; }
+
+        /* --- INQUIRY FORM --- */
+        .form-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; margin-bottom: 5px; font-weight: bold; }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #25d366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #128c7e; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background-color: #25d366;
+            color: #fff;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 35px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">THE ALEX SERVICE</div>
+        <a href="tel:+919555628902" class="contact-btn"><i class="fas fa-phone"></i> Call Now</a>
+    </header>
+
+    <section class="hero">
+        <div class="location-badge"><i class="fas fa-map-marker-alt"></i> Khirkiya, Padrauna</div>
+        <h1>All Digital & Printing Solutions</h1>
+        <p>Click on any service below to Order on WhatsApp</p>
+    </section>
+
+    <div class="container">
+        
+        <div class="section-head">
+            <h2><i class="fas fa-print"></i> Printing & Press Services</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="orderService('Flex & Banner Print')">
+                <i class="fas fa-image" style="color: #ff5722;"></i>
+                <h3>Flex & Banner Print</h3>
+                <p>High-quality Flex hoardings, Shop Banners, and Advertising posters.</p>
+            </div>
+            <div class="card" onclick="orderService('Wedding/Visiting Cards')">
+                <i class="fas fa-id-card-alt" style="color: #9c27b0;"></i>
+                <h3>Card Printing</h3>
+                <p>Visiting Cards, Wedding Cards (Shaadi Card), and ID Cards.</p>
+            </div>
+            <div class="card" onclick="orderService('Xerox & Lamination')">
+                <i class="fas fa-copy" style="color: #333;"></i>
+                <h3>Xerox & Lamination</h3>
+                <p>Color/BW Photocopy, Aadhar Lamination, and Document Binding.</p>
+            </div>
+            <div class="card" onclick="orderService('Passport Photos')">
+                <i class="fas fa-camera"></i>
+                <h3>Passport Photos</h3>
+                <p>Urgent high-quality passport size photos within 5 minutes.</p>
+            </div>
+        </div>
+
+
+        <div class="section-head">
+            <h2><i class="fas fa-tools"></i> Home Maintenance</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="orderService('Electrician Service')">
+                <i class="fas fa-bolt" style="color: #ffc107;"></i>
+                <h3>Electrician Service</h3>
+                <p>Wiring, Fan fitting, Board repair, and all electrical faults.</p>
+            </div>
+            <div class="card" onclick="orderService('Plumber Service')">
+                <i class="fas fa-wrench" style="color: #795548;"></i>
+                <h3>Plumber Service</h3>
+                <p>Tap fitting, Pipe leakage repair, Tank installation & bathroom fittings.</p>
+            </div>
+        </div>
+
+
+        <div class="section-head">
+            <h2><i class="fas fa-gifts"></i> Customized Gifts</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="orderService('Printed Mug')">
+                <i class="fas fa-mug-hot"></i>
+                <h3>Printed Mugs/Cups</h3>
+                <p>Print your photo or name on Coffee Mugs & Tea Cups. <span class="product-badge">Best Seller</span></p>
+            </div>
+            <div class="card" onclick="orderService('T-Shirt Printing')">
+                <i class="fas fa-tshirt" style="color: #e91e63;"></i>
+                <h3>T-Shirt Printing</h3>
+                <p>Custom design and photo printing on T-Shirts for events.</p>
+            </div>
+            <div class="card" onclick="orderService('Pop Button/Badge')">
+                <i class="fas fa-icons" style="color: #673ab7;"></i>
+                <h3>Pop Buttons & Badges</h3>
+                <p>Stylish Pop Sockets for mobile and Pin Badges for bags.</p>
+            </div>
+        </div>
+
+
+        <div class="section-head">
+            <h2><i class="fas fa-wifi"></i> Cyber Cafe Services</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="orderService('Aadhar/PAN Service')">
+                <i class="fas fa-fingerprint"></i>
+                <h3>Aadhar & PAN</h3>
+                <p>Money withdrawal (AEPS), Money Transfer, Aadhar/PAN Correction.</p>
+            </div>
+            <div class="card" onclick="orderService('Ticket Booking')">
+                <i class="fas fa-plane"></i>
+                <h3>Ticket Booking</h3>
+                <p>Railway Confirmed Tatkal, Flight, and Bus Tickets.</p>
+            </div>
+            <div class="card" onclick="orderService('Online Form Filling')">
+                <i class="fas fa-file-alt"></i>
+                <h3>Online Forms</h3>
+                <p>Govt Job Forms, Scholarship, PM Kisan, Ration Card.</p>
+            </div>
+        </div>
+
+
+        <div class="section-head"><h2>Rate List</h2></div>
+        <table class="rate-table">
+            <thead>
+                <tr><th>Service / Item</th><th>Price (Approx)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Aadhar Print (PVC/Laminated)</td><td>₹50</td></tr>
+                <tr><td>Passport Size Photo (Set of 6)</td><td>₹50</td></tr>
+                <tr><td>Custom Printed Mug</td><td>₹250 - ₹350</td></tr>
+                <tr><td>Pop Socket / Badges</td><td>₹50 - ₹100</td></tr>
+                <tr><td>Electrician/Plumber Visit Charge</td><td>₹100 - ₹200</td></tr>
+                <tr><td>Banner Printing (Per Sq. Ft)</td><td>₹15 - ₹25</td></tr>
+            </tbody>
+        </table>
+
+
+        <div class="section-head" id="contact"><h2>Quick Contact</h2></div>
+        <div class="form-box">
+            <p style="text-align: center; margin-bottom: 20px;">Fill details to send order on WhatsApp</p>
+            <form onsubmit="sendToWhatsapp(event)">
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="cust_name" class="form-input" placeholder="Enter name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" id="cust_phone" class="form-input" placeholder="Enter mobile" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Service Required</label>
+                    <select id="cust_service" class="form-input">
+                        <option>Cyber Cafe Work</option>
+                        <option>Banner/Card Printing</option>
+                        <option>Electrician</option>
+                        <option>Plumber</option>
+                        <option>Mug/Gift Order</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message / Address</label>
+                    <textarea id="cust_msg" rows="3" class="form-input" placeholder="Address or details..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fab fa-whatsapp"></i> Send to WhatsApp</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>THE ALEX SERVICE</h3>
+        <p>Khirkiya, Padrauna, Uttar Pradesh</p>
+        <p>Call: +91 9555628902</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #888;">&copy; 2024 All Rights Reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/919555628902" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Function 1: When Clicking on a Card
+        function orderService(serviceName) {
+            var adminPhone = "919555628902";
+            var text = "Hi Alex Service, I am interested in *" + serviceName + "*";
+            var url = "https://wa.me/" + adminPhone + "?text=" + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
+
+        // Function 2: When Submitting the Form
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            
+            var name = document.getElementById('cust_name').value;
+            var phone = document.getElementById('cust_phone').value;
+            var service = document.getElementById('cust_service').value;
+            var msg = document.getElementById('cust_msg').value;
+
+            var adminPhone = "919555628902"; 
+
+            var url = "https://wa.me/" + adminPhone + "?text=" 
+            + "*NEW ORDER / INQUIRY*" + "%0a"
+            + "---------------------" + "%0a"
+            + "*Name:* " + name + "%0a"
+            + "*Phone:* " + phone + "%0a"
+            + "*Looking For:* " + service + "%0a"
+            + "*Details:* " + msg;
+
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
